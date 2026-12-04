@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#080d18">
+  <meta name="description" content="TradeView Pro is a free market charting and paper-trading learning dashboard.">
+  <title>TradeView Pro — Market Dashboard</title>
+  <link rel="manifest" href="manifest.json">
+  <link rel="icon" href="icon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="#" aria-label="TradeView Pro home">
+      <span class="brand-mark">T</span><span>TRADEVIEW <b>PRO</b></span>
+    </a>
+    <div class="market-status"><span class="pulse"></span> MARKET DATA VIA TRADINGVIEW</div>
+    <div class="top-actions">
+      <button class="icon-btn" id="themeToggle" title="Toggle theme" aria-label="Toggle theme">☼</button>
+      <button class="profile-btn" type="button">DEMO MODE</button>
+    </div>
+  </header>
+
+  <main class="layout">
+    <aside class="sidebar">
+      <div class="side-title">WORKSPACE</div>
+      <button class="nav-item active" data-panel="chart"><span>▥</span> Chart</button>
+      <button class="nav-item" data-panel="watchlist"><span>☷</span> Watchlist</button>
+      <button class="nav-item" data-panel="paper"><span>◈</span> Paper Trading</button>
+      <div class="sidebar-note">
+        <div class="note-icon">ⓘ</div>
+        <b>Learning workspace</b>
+        <p>Charts and simulated trades for educational use. No real orders are placed.</p>
+      </div>
+      <div class="side-footer">TRADEVIEW PRO <span>v1.0</span></div>
+    </aside>
+
+    <section class="main-content">
+      <section class="welcome-row">
+        <div>
+          <div class="eyebrow">MARKET OVERVIEW</div>
+          <h1>Market dashboard</h1>
+          <p class="subheading">Track markets. Explore charts. Practise without real money.</p>
+        </div>
+        <div class="date-chip" id="todayLabel">YOUR WORKSPACE</div>
+      </section>
+
+      <section class="market-cards" aria-label="Popular markets">
+        <button class="market-card selected" data-symbol="OANDA:XAUUSD" data-label="Gold">
+          <span class="market-name">GOLD <small>XAUUSD</small></span><strong>Gold / US Dollar</strong><span class="market-link">Open chart ↗</span>
+        </button>
+        <button class="market-card" data-symbol="BINANCE:BTCUSDT" data-label="Bitcoin">
+          <span class="market-name">BITCOIN <small>BTCUSDT</small></span><strong>Bitcoin / USDT</strong><span class="market-link">Open chart ↗</span>
+        </button>
+        <button class="market-card" data-symbol="FX:EURUSD" data-label="EUR/USD">
+          <span class="market-name">EUR/USD <small>EURUSD</small></span><strong>Euro / US Dollar</strong><span class="market-link">Open chart ↗</span>
+        </button>
+        <button class="market-card" data-symbol="NASDAQ:AAPL" data-label="Apple">
+          <span class="market-name">APPLE <small>AAPL</small></span><strong>Apple Inc.</strong><span class="market-link">Open chart ↗</span>
+        </button>
+      </section>
+
+      <section class="panel chart-panel" id="chartPanel">
+        <div class="panel-heading chart-heading">
+          <div>
+            <div class="eyebrow">INTERACTIVE CHART</div>
+            <h2 id="chartTitle">Gold / US Dollar <span class="symbol-pill">XAUUSD</span></h2>
+          </div>
+          <div class="chart-controls">
+            <label class="select-label" for="symbolSelect">MARKET</label>
+            <select id="symbolSelect" aria-label="Choose market">
+              <option value="OANDA:XAUUSD">Gold · XAUUSD</option>
+              <option value="BINANCE:BTCUSDT">Bitcoin · BTCUSDT</option>
+              <option value="FX:EURUSD">EUR/USD</option>
+              <option value="NASDAQ:AAPL">Apple · AAPL</option>
+              <option value="NASDAQ:NVDA">NVIDIA · NVDA</option>
+              <option value="BINANCE:ETHUSDT">Ethereum · ETHUSDT</option>
+            </select>
+          </div>
+        </div>
+        <div class="chart-info">
+          <span><i class="live-dot"></i> Embedded TradingView chart</span>
+          <span>Use chart toolbar for indicators, drawing tools &amp; timeframes</span>
+        </div>
+        <div class="tradingview-wrap">
+          <div id="tradingview_chart" aria-label="Interactive market chart">
+            <div class="chart-loading"><div class="loader"></div><span>Loading chart…</span></div>
+          </div>
+        </div>
+        <div class="chart-footnote">Chart provided by TradingView. Symbol availability and data delay depend on the data provider.</div>
+      </section>
+
+      <section class="lower-grid">
+        <section class="panel watch-panel" id="watchPanel">
+          <div class="panel-heading"><div><div class="eyebrow">YOUR MARKETS</div><h2>Watchlist</h2></div><span class="small-tag">QUICK ACCESS</span></div>
+          <div class="watch-list">
+            <button class="watch-row" data-symbol="OANDA:XAUUSD" data-label="Gold"><span class="coin gold">Au</span><span class="watch-name"><b>Gold</b><small>XAUUSD</small></span><span class="watch-action">View chart ↗</span></button>
+            <button class="watch-row" data-symbol="BINANCE:BTCUSDT" data-label="Bitcoin"><span class="coin btc">₿</span><span class="watch-name"><b>Bitcoin</b><small>BTCUSDT</small></span><span class="watch-action">View chart ↗</span></button>
+            <button class="watch-row" data-symbol="FX:EURUSD" data-label="EUR/USD"><span class="coin eur">€</span><span class="watch-name"><b>EUR/USD</b><small>EURUSD</small></span><span class="watch-action">View chart ↗</span></button>
+            <button class="watch-row" data-symbol="BINANCE:ETHUSDT" data-label="Ethereum"><span class="coin eth">◆</span><span class="watch-name"><b>Ethereum</b><small>ETHUSDT</small></span><span class="watch-action">View chart ↗</span></button>
+          </div>
+        </section>
+
+        <section class="panel paper-panel" id="paperPanel">
+          <div class="panel-heading"><div><div class="eyebrow">PRACTICE ONLY</div><h2>Paper trading</h2></div><span class="demo-tag">SIMULATOR</span></div>
+          <div class="balance-box"><span>Virtual balance</span><strong id="balance">$10,000.00</strong><small>Demo funds · no real money</small></div>
+          <form id="tradeForm" class="trade-form">
+            <label for="tradeSymbol">Market</label>
+            <select id="tradeSymbol">
+              <option>Gold (XAUUSD)</option><option>Bitcoin (BTCUSDT)</option><option>EUR/USD</option><option>Apple (AAPL)</option>
+            </select>
+            <div class="form-two">
+              <div><label for="tradeSide">Practice action</label><select id="tradeSide"><option value="BUY">Buy (simulated)</option><option value="SELL">Sell (simulated)</option></select></div>
+              <div><label for="tradeAmount">Virtual amount ($)</label><input id="tradeAmount" type="number" min="1" max="10000" step="1" value="100" required></div>
+            </div>
+            <button class="primary-btn" type="submit">Record practice trade</button>
+            <p class="form-message" id="formMessage" role="status">Simulation only. This does not connect to a broker.</p>
+          </form>
+          <div class="history-heading">RECENT PRACTICE ACTIVITY</div>
+          <div id="tradeHistory" class="trade-history"><p class="empty-state">No practice trades yet.</p></div>
+          <button class="reset-btn" id="resetPaper" type="button">Reset simulator</button>
+        </section>
+      </section>
+
+      <footer class="footer">
+        <span>© <span id="year"></span> TradeView Pro</span>
+        <span>Educational charting dashboard · Not financial advice</span>
+      </footer>
+    </section>
+  </main>
+  <script src="app.js"></script>
+  <script>
+    if ("serviceWorker" in navigator && location.protocol.startsWith("http")) {
+      window.addEventListener("load", () => navigator.serviceWorker.register("./sw.js").catch(() => {}));
+    }
+  </script>
+</body>
+</html>

@@ -1,0 +1,13 @@
+{
+  "name": "TradeView Pro Market Dashboard",
+  "short_name": "TradeView Pro",
+  "description": "Free market charting and paper-trading learning dashboard.",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#080d18",
+  "theme_color": "#080d18",
+  "icons": [
+    {"src":"icon.svg","sizes":"any","type":"image/svg+xml","purpose":"any maskable"}
+  ]
+}
